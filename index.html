@@ -413,16 +413,73 @@ section {
   transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ─── S2 PERFORMANCES ─── */
+/* ─── S2 DASHBOARD ATHLÈTE ─── */
 #performances { background: var(--dark); color: #fff; }
 #performances .section-title { color: #fff; }
 #performances .section-num { color: rgba(255,255,255,0.04); }
 #performances .section-header { border-color: rgba(255,255,255,0.08); }
 #performances .section-label { color: var(--gold); }
 
+.athlete-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.athlete-profile {
+  background: linear-gradient(160deg, rgba(0,51,160,0.4) 0%, rgba(5,9,43,0.8) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  position: sticky; top: 88px;
+}
+
+.athlete-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--red));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; margin: 0 auto 1.25rem;
+  border: 3px solid var(--gold);
+}
+
+.athlete-name {
+  font-family: var(--font-display);
+  font-size: 28px; letter-spacing: 0.04em;
+  color: #fff; margin-bottom: 4px;
+}
+
+.athlete-nation {
+  font-size: 12px; color: var(--gold); font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.athlete-bio {
+  font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.5);
+  margin-bottom: 1.5rem; text-align: left;
+}
+
+.athlete-medals-row {
+  display: flex; justify-content: center; gap: 1rem;
+  padding: 1.25rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px; margin-bottom: 1.5rem;
+}
+
+.ath-medal { text-align: center; }
+.ath-medal-num {
+  font-family: var(--font-display); font-size: 32px;
+}
+.ath-medal-lbl { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.ath-gold { color: #FFD700; }
+.ath-silver { color: #C0C8D8; }
+.ath-bronze { color: #CD7F32; }
+
 .perf-filters {
   display: flex; gap: 8px; flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .perf-filter {
@@ -437,120 +494,94 @@ section {
 .perf-filter:hover { border-color: var(--gold); color: var(--gold); }
 .perf-filter.on { background: var(--gold); border-color: var(--gold); color: var(--dark); }
 
-.perf-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-}
-
-.perf-medals {
+.perf-table-wrap {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 16px;
-  padding: 1.5rem;
-}
-
-.medals-title {
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--muted); font-weight: 500;
+  overflow: hidden;
   margin-bottom: 1.5rem;
 }
 
-.country-row {
+.perf-table-head {
   display: grid;
-  grid-template-columns: 28px 1fr 60px 60px 60px 70px;
+  grid-template-columns: 1fr 120px 120px 100px;
+  padding: 10px 1.5rem;
+  background: rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.perf-table-head span {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); font-weight: 500;
+}
+
+.perf-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 120px 100px;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+  padding: 14px 1.5rem;
   border-bottom: 1px solid rgba(255,255,255,0.04);
   transition: background 0.15s;
 }
 
-.country-row:hover { background: rgba(255,255,255,0.03); margin: 0 -1.5rem; padding: 10px 1.5rem; border-radius: 8px; }
+.perf-row:last-child { border-bottom: none; }
+.perf-row:hover { background: rgba(255,255,255,0.03); }
+.perf-row.is-hidden { display: none; }
 
-.country-rank { font-family: var(--font-display); font-size: 18px; color: rgba(255,255,255,0.2); }
-.country-name { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.85); }
-.medal-num { font-family: var(--font-display); font-size: 18px; text-align: center; }
-.m-gold { color: #FFD700; }
-.m-silver { color: #C0C8D8; }
-.m-bronze { color: #CD7F32; }
-.m-total { color: rgba(255,255,255,0.4); font-size: 14px; text-align: right; }
-
-.medal-header {
-  display: grid;
-  grid-template-columns: 28px 1fr 60px 60px 60px 70px;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  margin-bottom: 4px;
+.perf-row-event { font-size: 14px; font-weight: 500; color: #fff; }
+.perf-row-disc {
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gold); margin-top: 2px;
 }
-.medal-header span {
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: rgba(255,255,255,0.3); font-weight: 500; text-align: center;
+
+.perf-row-time {
+  font-family: var(--font-display); font-size: 22px;
+  color: var(--red);
 }
-.medal-header span:nth-child(2) { text-align: left; }
-.medal-header span:last-child { text-align: right; }
 
-.perf-side { display: flex; flex-direction: column; gap: 1.5rem; }
+.perf-row-wr {
+  font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px;
+}
 
-.records-card {
+.perf-row-result {
+  display: inline-flex; align-items: center;
+  gap: 6px; font-size: 12px; font-weight: 500;
+}
+
+.medal-badge {
+  display: inline-block; width: 28px; height: 28px;
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 14px;
+}
+
+.prog-card {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
-  padding: 1.5rem;
+  border-radius: 16px; padding: 1.5rem;
 }
 
-.records-title {
+.prog-title {
   font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--muted); font-weight: 500;
-  margin-bottom: 1.25rem;
+  color: var(--muted); font-weight: 500; margin-bottom: 1.25rem;
 }
 
-.record-item {
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+.prog-row { margin-bottom: 14px; }
+.prog-meta { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.prog-name { font-size: 13px; color: rgba(255,255,255,0.8); }
+.prog-vals { font-size: 12px; color: var(--gold); }
+
+.prog-track {
+  height: 6px; background: rgba(255,255,255,0.08);
+  border-radius: 3px; overflow: hidden;
 }
 
-.record-item:last-child { border-bottom: none; }
-
-.record-disc {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 2px;
+.prog-fill {
+  height: 100%; border-radius: 3px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.record-athlete { font-size: 13px; color: #fff; margin-bottom: 2px; }
-.record-mark { font-family: var(--font-display); font-size: 20px; color: var(--red); }
-
-.france-card {
-  background: linear-gradient(135deg, var(--blue) 0%, #001870 100%);
-  border-radius: 16px;
-  padding: 1.5rem;
-}
-
-.france-title {
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(255,255,255,0.5); font-weight: 500;
-  margin-bottom: 1.25rem;
-}
-
-.france-medal {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 10px;
-}
-
-.f-medal-icon {
-  width: 36px; height: 36px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 16px;
-}
-
-.f-gold { background: linear-gradient(135deg, #FFD700, #FFA500); color: var(--dark); }
-.f-silver { background: linear-gradient(135deg, #C0C8D8, #A0A8B8); color: var(--dark); }
-.f-bronze { background: linear-gradient(135deg, #CD7F32, #A0602A); color: #fff; }
-
-.f-medal-info { flex: 1; }
-.f-medal-sport { font-size: 12px; color: rgba(255,255,255,0.6); }
-.f-medal-athlete { font-size: 13px; font-weight: 500; color: #fff; }
+.prog-fill.animated { /* width set by JS */ }
 
 /* ─── S3 HERITAGE ─── */
 #heritage { background: var(--light); overflow: hidden; }
@@ -799,7 +830,7 @@ section {
   transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.radar-section {
+.synth-section {
   margin-top: 3rem;
   display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
   align-items: center;
@@ -844,14 +875,54 @@ footer strong { color: var(--gold); font-weight: 500; }
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 900px) {
+  /* Nav */
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+
+  /* Hero */
   #hero { grid-template-columns: 1fr; }
   .hero-right { display: none; }
-  .eco-layout, .heritage-layout, .perf-grid, .radar-section { grid-template-columns: 1fr; }
-  .hero-left { padding: 3rem 1.5rem; }
-  nav { padding: 0 1.5rem; }
-  .nav-links { display: none; }
-  section { padding: 4rem 1.5rem; }
-  .section-num { font-size: 80px; }
+  .hero-left { padding: 3rem 1.5rem 4rem; }
+  .hero-title { font-size: clamp(56px, 14vw, 80px); }
+  .hero-stats { gap: 1.25rem; flex-wrap: wrap; }
+  .nav-sections { flex-wrap: wrap; gap: 8px; }
+
+  /* Sections */
+  section { padding: 4rem 1.25rem; }
+  .section-num { font-size: 70px; top: 3rem; right: 1.25rem; }
+  .section-title { font-size: clamp(32px, 8vw, 48px); }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .section-header p { text-align: left !important; max-width: 100% !important; }
+
+  /* S1 Écosystème */
+  .eco-layout { grid-template-columns: 1fr; }
+  .eco-panel { position: static; }
+
+  /* S2 Dashboard athlète */
+  .athlete-layout { grid-template-columns: 1fr; }
+  .athlete-profile { position: static; }
+  .perf-table-head,
+  .perf-row { grid-template-columns: 1fr 90px 90px 80px; }
+
+  /* S3 Héritage */
+  .heritage-layout { grid-template-columns: 1fr; }
+  .heritage-side { position: static; }
+
+  /* S4 Innovations */
+  .radar-section { grid-template-columns: 1fr; }
+  .inno-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 52px; }
+  .section-pill { font-size: 11px; padding: 8px 14px; }
+  .perf-table-head,
+  .perf-row { grid-template-columns: 1fr 80px 80px; }
+  .perf-table-head span:nth-child(3),
+  .perf-row > *:nth-child(3) { display: none; }
+  .eco-nodes { grid-template-columns: 1fr; }
+  .ba-header, .ba-content { grid-template-columns: 1fr; }
+  .ba-col.avant { display: none; }
 }
 </style>
 </head>
@@ -1002,100 +1073,70 @@ footer strong { color: var(--gold); font-weight: 500; }
   </div>
 </section>
 
-<!-- S2 PERFORMANCES -->
+<!-- S2 DASHBOARD ATHLÈTE -->
 <section id="performances">
   <div class="section-num">02</div>
   <div class="section-header">
     <div>
       <div class="section-label">Section 02</div>
-      <h2 class="section-title">DASHBOARD<br>PERFORMANCES</h2>
+      <h2 class="section-title">DASHBOARD<br>ATHLÈTE</h2>
     </div>
-    <p style="font-size:13px;color:var(--muted);max-width:280px;text-align:right;line-height:1.6">Filtrez par discipline et explorez les résultats des athlètes aux Jeux de Paris.</p>
+    <p style="font-size:13px;color:rgba(255,255,255,0.4);max-width:280px;text-align:right;line-height:1.6">Explorez les performances de Léon Marchand, star absolue des JO Paris 2024, discipline par discipline.</p>
   </div>
 
-  <div class="perf-filters">
-    <button class="perf-filter on" onclick="filterPerf('all',this)">Toutes disciplines</button>
-    <button class="perf-filter" onclick="filterPerf('natation',this)">Natation</button>
-    <button class="perf-filter" onclick="filterPerf('athletisme',this)">Athlétisme</button>
-    <button class="perf-filter" onclick="filterPerf('judo',this)">Judo</button>
-    <button class="perf-filter" onclick="filterPerf('cyclisme',this)">Cyclisme</button>
-    <button class="perf-filter" onclick="filterPerf('escrime',this)">Escrime</button>
-  </div>
+  <div class="athlete-layout">
+    <!-- Profil athlète -->
+    <div class="athlete-profile">
+      <div class="athlete-avatar">🏊</div>
+      <div class="athlete-name">LÉON MARCHAND</div>
+      <div class="athlete-nation">🇫🇷 France — Natation</div>
+      <div class="athlete-bio">Né le 17 mai 2002 à Toulouse. Nageur prodige formé à Toulouse puis à l'Université d'État d'Arizona sous la direction de Bob Bowman, ancien entraîneur de Michael Phelps. Détenteur du record du monde du 400m 4 nages depuis 2023.</div>
+      <div class="athlete-medals-row">
+        <div class="ath-medal"><div class="ath-medal-num ath-gold">4</div><div class="ath-medal-lbl">🥇 Or</div></div>
+        <div class="ath-medal"><div class="ath-medal-num ath-bronze">1</div><div class="ath-medal-lbl">🥉 Bronze</div></div>
+        <div class="ath-medal"><div class="ath-medal-num" style="color:#fff">5</div><div class="ath-medal-lbl">Total</div></div>
+      </div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.06em;text-transform:uppercase">Athlète le plus médaillé des JO Paris 2024</div>
+    </div>
 
-  <div class="perf-grid">
+    <!-- Performances -->
     <div>
-      <div class="perf-medals">
-        <div class="medals-title">Classement des nations — Médailles totales</div>
-        <div class="medal-header">
-          <span>#</span><span>Pays</span><span>🥇</span><span>🥈</span><span>🥉</span><span>Total</span>
-        </div>
-        <div id="medals-table"></div>
-      </div>
-    </div>
-
-    <div class="perf-side">
-      <div class="records-card">
-        <div class="records-title">Records du monde battus</div>
-        <div class="record-item">
-          <div class="record-disc">Athlétisme — Saut à la perche H</div>
-          <div class="record-athlete">Armand Duplantis (SWE)</div>
-          <div class="record-mark">6m25 — 9e WR en carrière</div>
-        </div>
-        <div class="record-item">
-          <div class="record-disc">Athlétisme — 400m haies F</div>
-          <div class="record-athlete">Sydney McLaughlin-Levrone (USA)</div>
-          <div class="record-mark">50.37 sec</div>
-        </div>
-        <div class="record-item">
-          <div class="record-disc">Natation — 1500m nage libre H</div>
-          <div class="record-athlete">Bobby Finke (USA)</div>
-          <div class="record-mark">14:30.67</div>
-        </div>
-        <div class="record-item">
-          <div class="record-disc">Escalade — Vitesse F</div>
-          <div class="record-athlete">Aleksandra Miroslaw (POL)</div>
-          <div class="record-mark">6.06 sec — 5x battu</div>
-        </div>
+      <div class="perf-filters">
+        <button class="perf-filter on" onclick="filterPerf('all',this)">Toutes épreuves</button>
+        <button class="perf-filter" onclick="filterPerf('papillon',this)">Papillon</button>
+        <button class="perf-filter" onclick="filterPerf('brasse',this)">Brasse</button>
+        <button class="perf-filter" onclick="filterPerf('4nages',this)">4 nages</button>
+        <button class="perf-filter" onclick="filterPerf('relais',this)">Relais</button>
       </div>
 
-      <div class="france-card">
-        <div class="france-title">Sélection française — Podiums notables</div>
-        <div class="france-medal">
-          <div class="f-medal-icon f-gold">🥇</div>
-          <div class="f-medal-info">
-            <div class="f-medal-sport">Natation (×4 individuels + bronze relais)</div>
-            <div class="f-medal-athlete">Léon Marchand — 5 médailles</div>
-          </div>
+      <div class="perf-table-wrap">
+        <div class="perf-table-head">
+          <span>Épreuve</span>
+          <span>Temps</span>
+          <span>Référence</span>
+          <span>Résultat</span>
         </div>
-        <div class="france-medal">
-          <div class="f-medal-icon f-gold">🥇</div>
-          <div class="f-medal-info">
-            <div class="f-medal-sport">Judo individuel + par équipe</div>
-            <div class="f-medal-athlete">Teddy Riner — 2 ors</div>
-          </div>
+        <div id="perf-table"></div>
+      </div>
+
+      <!-- Progression saison -->
+      <div class="prog-card anim">
+        <div class="prog-title">Progression 2023 → JO 2024 (% d'amélioration)</div>
+        <div class="prog-row">
+          <div class="prog-meta"><span class="prog-name">400m 4 nages</span><span class="prog-vals">3:41.87 → 3:27.79 — record du monde</span></div>
+          <div class="prog-track"><div class="prog-fill" data-width="96" style="background:linear-gradient(90deg,var(--blue),#7B9FFF)"></div></div>
         </div>
-        <div class="france-medal">
-          <div class="f-medal-icon f-gold">🥇</div>
-          <div class="f-medal-info">
-            <div class="f-medal-sport">Rugby à 7 — 1re médaille d'or historique</div>
-            <div class="f-medal-athlete">Antoine Dupont & l'équipe de France</div>
-          </div>
+        <div class="prog-row">
+          <div class="prog-meta"><span class="prog-name">200m 4 nages</span><span class="prog-vals">1:54.06 → 1:51.21</span></div>
+          <div class="prog-track"><div class="prog-fill" data-width="78" style="background:linear-gradient(90deg,var(--gold),#FFE58A)"></div></div>
         </div>
-        <div class="france-medal">
-          <div class="f-medal-icon f-gold">🥇</div>
-          <div class="f-medal-info">
-            <div class="f-medal-sport">BMX Racing — Podium 100% français</div>
-            <div class="f-medal-athlete">Daudet 🥇 André 🥈 Mahieu 🥉</div>
-          </div>
+        <div class="prog-row">
+          <div class="prog-meta"><span class="prog-name">200m papillon</span><span class="prog-vals">1:52.39 → 1:51.21</span></div>
+          <div class="prog-track"><div class="prog-fill" data-width="70" style="background:linear-gradient(90deg,var(--red),#FF9099)"></div></div>
         </div>
-        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1)">
-          <div style="font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px">Record historique de médailles — 5e nation mondiale</div>
-          <div style="display:flex;gap:1.5rem">
-            <div><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FFD700">16</div><div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase">Or</div></div>
-            <div><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#C0C8D8">26</div><div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase">Argent</div></div>
-            <div><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#CD7F32">22</div><div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase">Bronze</div></div>
-            <div><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff">64</div><div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase">Total</div></div>
-          </div>
+        <div class="prog-row">
+          <div class="prog-meta"><span class="prog-name">200m brasse</span><span class="prog-vals">2:05.72 → 2:05.85</span></div>
+          <div class="prog-track"><div class="prog-fill" data-width="60" style="background:linear-gradient(90deg,#1D9E75,#52D9A8)"></div></div>
         </div>
       </div>
     </div>
@@ -1286,15 +1327,10 @@ footer strong { color: var(--gold); font-weight: 500; }
     </div>
   </div>
 
-  <div class="radar-section">
+  <div class="synth-section">
     <div>
       <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.4);margin-bottom:1.25rem">Impact par domaine d'innovation</div>
-      <div class="radar-labels">
-        <div class="radar-row"><span class="radar-name">IA & Traitement de données</span><div class="radar-bar-wrap"><div class="radar-bar-fill" style="width:90%;background:linear-gradient(90deg,var(--blue),#7B9FFF)"></div></div><span class="radar-pct">90%</span></div>
-        <div class="radar-row"><span class="radar-name">Énergie renouvelable</span><div class="radar-bar-wrap"><div class="radar-bar-fill" style="width:95%;background:linear-gradient(90deg,#1D9E75,#52D9A8)"></div></div><span class="radar-pct">95%</span></div>
-        <div class="radar-row"><span class="radar-name">Sécurité & surveillance</span><div class="radar-bar-wrap"><div class="radar-bar-fill" style="width:75%;background:linear-gradient(90deg,var(--red),#FF9099)"></div></div><span class="radar-pct">75%</span></div>
-        <div class="radar-row"><span class="radar-name">Performance athlétique</span><div class="radar-bar-wrap"><div class="radar-bar-fill" style="width:85%;background:linear-gradient(90deg,var(--gold),#FFE58A)"></div></div><span class="radar-pct">85%</span></div>
-        <div class="radar-row"><span class="radar-name">Expérience spectateur</span><div class="radar-bar-wrap"><div class="radar-bar-fill" style="width:80%;background:linear-gradient(90deg,#7B68EE,#B8AAFF)"></div></div><span class="radar-pct">80%</span></div>
+      <div class="radar-labels" id="synth-bars">
       </div>
     </div>
     <div style="text-align:center">
@@ -1318,7 +1354,7 @@ footer strong { color: var(--gold); font-weight: 500; }
 <script>
 function goTo(id){const el=document.querySelector(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 
-// Nav active state
+// Nav active state — observe ALL sections including hero
 const navLinks = document.querySelectorAll('.nav-links a');
 const sections = document.querySelectorAll('section[id]');
 const observer = new IntersectionObserver(entries=>{
@@ -1329,14 +1365,38 @@ const observer = new IntersectionObserver(entries=>{
       if(link) link.classList.add('active');
     }
   });
-},{threshold:0.4});
+},{threshold:0.3});
 sections.forEach(s=>observer.observe(s));
 
-// Scroll animations
+// Scroll animations (fade-in) + barre de progression animées
 const animObs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Animate prog-fill bars when they enter viewport
+      e.target.querySelectorAll('.prog-fill[data-width]').forEach(bar=>{
+        bar.style.width = bar.dataset.width + '%';
+      });
+      // Animate synth bars
+      e.target.querySelectorAll('.radar-bar-fill[data-width]').forEach(bar=>{
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
 },{threshold:0.1});
-document.querySelectorAll('.anim,.tl-entry').forEach(el=>animObs.observe(el));
+document.querySelectorAll('.anim,.tl-entry,.prog-card').forEach(el=>animObs.observe(el));
+
+// Animate impact-fill bars in inno cards (Section 4) on scroll
+const innoObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.impact-fill[data-width]').forEach(bar=>{
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.inno-card, .synth-section').forEach(el=>innoObs.observe(el));
 
 // Ecosystem detail
 const ecoData = {
@@ -1357,39 +1417,76 @@ function showEco(key, el){
   items.innerHTML = d.items.map(i=>`<div class="eco-item"><div class="eco-item-num">${i.n}</div><div class="eco-item-lbl">${i.l}</div></div>`).join('');
 }
 
-// Medals table
-const medalsData = [
-  {rank:1,name:'États-Unis',flag:'🇺🇸',g:40,s:44,b:42,total:126,cat:'athletisme'},
-  {rank:2,name:'Chine',flag:'🇨🇳',g:40,s:27,b:24,total:91,cat:'natation'},
-  {rank:3,name:'Japon',flag:'🇯🇵',g:20,s:12,b:13,total:45,cat:'judo'},
-  {rank:4,name:'Australie',flag:'🇦🇺',g:18,s:19,b:16,total:53,cat:'natation'},
-  {rank:5,name:'France',flag:'🇫🇷',g:16,s:26,b:22,total:64,cat:'natation'},
-  {rank:6,name:'Pays-Bas',flag:'🇳🇱',g:15,s:7,b:12,total:34,cat:'cyclisme'},
-  {rank:7,name:'Grande-Bretagne',flag:'🇬🇧',g:14,s:22,b:29,total:65,cat:'cyclisme'},
-  {rank:8,name:'Corée du Sud',flag:'🇰🇷',g:13,s:9,b:10,total:32,cat:'judo'},
-  {rank:9,name:'Italie',flag:'🇮🇹',g:12,s:13,b:15,total:40,cat:'athletisme'},
-  {rank:10,name:'Allemagne',flag:'🇩🇪',g:12,s:13,b:8,total:33,cat:'athletisme'},
+// ── Section 2 : Dashboard Léon Marchand ──
+const perfData = [
+  {event:'400m 4 nages',disc:'4nages',time:'3:27.79',ref:'Record du monde',result:'🥇',color:'#FFD700'},
+  {event:'200m papillon',disc:'papillon',time:'1:51.21',ref:'Record olympique',result:'🥇',color:'#FFD700'},
+  {event:'200m brasse',disc:'brasse',time:'2:05.85',ref:'Meilleure perf mondiale 2024',result:'🥇',color:'#FFD700'},
+  {event:'200m 4 nages',disc:'4nages',time:'1:51.21',ref:'Record olympique',result:'🥇',color:'#FFD700'},
+  {event:'Relais 4×100m 4 nages',disc:'relais',time:'3:27.71',ref:'Record du monde relais',result:'🥉',color:'#CD7F32'},
 ];
 
-function renderMedals(data){
-  document.getElementById('medals-table').innerHTML = data.map(c=>`
-    <div class="country-row">
-      <span class="country-rank">${c.rank}</span>
-      <span class="country-name">${c.flag} ${c.name}</span>
-      <span class="medal-num m-gold">${c.g}</span>
-      <span class="medal-num m-silver">${c.s}</span>
-      <span class="medal-num m-bronze">${c.b}</span>
-      <span class="m-total">${c.total}</span>
+function renderPerf(data){
+  document.getElementById('perf-table').innerHTML = data.map(r=>`
+    <div class="perf-row">
+      <div>
+        <div class="perf-row-event">${r.event}</div>
+        <div class="perf-row-disc">${r.disc === 'relais' ? 'Relais' : r.disc.charAt(0).toUpperCase()+r.disc.slice(1)}</div>
+      </div>
+      <div class="perf-row-time">${r.time}</div>
+      <div><div class="perf-row-wr">${r.ref}</div></div>
+      <div><span style="font-size:22px">${r.result}</span></div>
     </div>`).join('');
 }
-renderMedals(medalsData.sort((a,b)=>b.g-a.g));
+renderPerf(perfData);
 
 function filterPerf(cat, btn){
   document.querySelectorAll('.perf-filter').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
-  const filtered = cat==='all' ? medalsData : medalsData.filter(c=>c.cat===cat);
-  renderMedals(filtered.length ? filtered : medalsData);
+  const filtered = cat==='all' ? perfData : perfData.filter(r=>r.disc===cat);
+  renderPerf(filtered.length ? filtered : perfData);
 }
+
+// ── Section 4 : synth bars (with data-width for animation) + impact fills ──
+// Move widths from inline style to data-width so the observer can animate them
+document.querySelectorAll('.impact-fill').forEach(el=>{
+  const match = el.getAttribute('style') && el.getAttribute('style').match(/width:\s*([\d.]+)%/);
+  if(match){
+    el.dataset.width = match[1];
+    el.style.width = '0%';
+  }
+});
+
+// Build synth bars via JS (with data-width for animation)
+const synthBars = [
+  {name:'IA & Traitement de données', pct:90, grad:'linear-gradient(90deg,var(--blue),#7B9FFF)'},
+  {name:'Énergie renouvelable', pct:95, grad:'linear-gradient(90deg,#1D9E75,#52D9A8)'},
+  {name:'Sécurité & surveillance', pct:75, grad:'linear-gradient(90deg,var(--red),#FF9099)'},
+  {name:'Performance athlétique', pct:85, grad:'linear-gradient(90deg,var(--gold),#FFE58A)'},
+  {name:'Expérience spectateur', pct:80, grad:'linear-gradient(90deg,#7B68EE,#B8AAFF)'},
+];
+
+const synthContainer = document.getElementById('synth-bars');
+if(synthContainer){
+  synthContainer.innerHTML = synthBars.map(b=>`
+    <div class="radar-row">
+      <span class="radar-name">${b.name}</span>
+      <div class="radar-bar-wrap"><div class="radar-bar-fill" data-width="${b.pct}" style="background:${b.grad};width:0%"></div></div>
+      <span class="radar-pct">${b.pct}%</span>
+    </div>`).join('');
+}
+
+// Observe synth section for bar animation
+const synthObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.radar-bar-fill[data-width]').forEach(bar=>{
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.synth-section').forEach(el=>synthObs.observe(el));
 
 // Innovations filter
 function filterInno(cat, btn){
